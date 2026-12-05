@@ -1,0 +1,1138 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Calculadora IMC — Looney Tunes</title>
+
+  <script src="https://cdn.tailwindcss.com/?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+
+globalThis.tailwind = globalThis.tailwind || {};
+
+globalThis.tailwind.config = {
+
+  darkMode: 'class',
+
+  theme: {
+
+    extend: {
+
+      colors: {
+
+        'accent': '#D9480F',
+
+        'success': '#15803D',
+
+        'on-success': '#FFFFFF',
+
+        'warning': '#B45309',
+
+        'on-warning': '#FFFFFF',
+
+        'info': '#0284C7',
+
+        'on-info': '#131313',
+
+        'light-primary': '#A93200',
+
+        'light-on-primary': '#FFFFFF',
+
+        'light-primary-container': '#D14307',
+
+        'light-on-primary-container': '#FFFBFF',
+
+        'light-secondary': '#006398',
+
+        'light-on-secondary': '#FFFFFF',
+
+        'light-secondary-container': '#E7F2FF',
+
+        'light-on-secondary-container': '#00476E',
+
+        'light-tertiary': '#005AB4',
+
+        'light-on-tertiary': '#FFFFFF',
+
+        'light-error': '#BA1A1A',
+
+        'light-on-error': '#FFFFFF',
+
+        'light-error-container': '#FFDAD6',
+
+        'light-on-error-container': '#93000A',
+
+        'light-background': '#FFFFFF',
+
+        'light-on-background': '#261814',
+
+        'light-surface': '#FFFFFF',
+
+        'light-surface-dim': '#EFD4CC',
+
+        'light-surface-bright': '#FFFFFF',
+
+        'light-surface-container-lowest': '#FFFFFF',
+
+        'light-surface-container-low': '#FFF8F6',
+
+        'light-surface-container': '#FFF1ED',
+
+        'light-surface-container-high': '#FFE9E3',
+
+        'light-surface-container-highest': '#F8DDD5',
+
+        'light-on-surface': '#261814',
+
+        'light-surface-variant': '#FFDBD0',
+
+        'light-on-surface-variant': '#5A4139',
+
+        'light-outline': '#8E7067',
+
+        'light-outline-variant': '#E3BFB4',
+
+        'dark-primary': '#FFB59E',
+
+        'dark-on-primary': '#5D1800',
+
+        'dark-primary-container': '#F85E27',
+
+        'dark-on-primary-container': '#200400',
+
+        'dark-secondary': '#93CCFF',
+
+        'dark-on-secondary': '#003351',
+
+        'dark-secondary-container': '#3198DC',
+
+        'dark-on-secondary-container': '#001221',
+
+        'dark-tertiary': '#AAC7FF',
+
+        'dark-on-tertiary': '#002F64',
+
+        'dark-error': '#FFB4AB',
+
+        'dark-on-error': '#690005',
+
+        'dark-error-container': '#93000A',
+
+        'dark-on-error-container': '#FFDAD6',
+
+        'dark-background': '#1D100C',
+
+        'dark-on-background': '#F8DDD5',
+
+        'dark-surface': '#1D100C',
+
+        'dark-surface-dim': '#1D100C',
+
+        'dark-surface-bright': '#463530',
+
+        'dark-surface-container-lowest': '#180B07',
+
+        'dark-surface-container-low': '#261814',
+
+        'dark-surface-container': '#2B1C17',
+
+        'dark-surface-container-high': '#362621',
+
+        'dark-surface-container-highest': '#42312C',
+
+        'dark-on-surface': '#F8DDD5',
+
+        'dark-surface-variant': '#5A4139',
+
+        'dark-on-surface-variant': '#E3BFB4',
+
+        'dark-outline': '#AA8A80',
+
+        'dark-outline-variant': '#5A4139',
+
+      },
+
+      borderRadius: {
+
+        'sm': '6px',
+
+        'DEFAULT': '12px',
+
+        'md': '12px',
+
+        'lg': '16px',
+
+        'xl': '24px',
+
+        'full': '9999px',
+
+      },
+
+      spacing: {
+
+        'gutter-xs': '4px',
+
+        'gutter-sm': '8px',
+
+        'gutter-md': '16px',
+
+        'gutter-lg': '24px',
+
+        'gutter-xl': '32px',
+
+        'section': '48px',
+
+        'page-margin': '32px',
+
+      },
+
+      fontFamily: {
+
+        'display': ['"Fredoka"', 'sans-serif'],
+
+        'headline': ['"Fredoka"', 'sans-serif'],
+
+        'title': ['"Inter"', 'sans-serif'],
+
+        'body': ['"Inter"', 'sans-serif'],
+
+        'label': ['"Inter"', 'sans-serif'],
+
+        'mono': ['"JetBrains Mono"', 'monospace'],
+
+      },
+
+      fontSize: {
+
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+
+      },
+
+      transitionDuration: {
+
+        'state-change': '120ms',
+
+        'surface-enter': '250ms',
+
+      },
+
+      transitionDelay: {
+
+        'state-change': '0ms',
+
+        'surface-enter': '0ms',
+
+      },
+
+      transitionTimingFunction: {
+
+        'state-change': 'ease-out',
+
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+
+      },
+
+    },
+
+  },
+
+};
+
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+
+</script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+
+
+  <!-- Looney Tunes color theme: blue, golden yellow and warm red -->
+  <style id="looney-tunes-theme">
+    :root {
+      --lt-blue: #087DB8;
+      --lt-blue-dark: #075985;
+      --lt-blue-soft: #EAF6FC;
+      --lt-yellow: #FFD447;
+      --lt-yellow-soft: #FFF8D9;
+      --lt-red: #E94B35;
+      --lt-ink: #172B3A;
+      --lt-border: #B8DDED;
+    }
+
+    body {
+      background: #F4FAFD !important;
+      color: var(--lt-ink) !important;
+    }
+
+    header {
+      background: #FFFFFF !important;
+      border-color: var(--lt-border) !important;
+      box-shadow: 0 3px 14px rgba(7, 89, 133, .06);
+    }
+
+    .bg-light-primary {
+      background-color: var(--lt-blue) !important;
+    }
+    .bg-light-primary:hover,
+    .hover\:bg-light-primary-container:hover {
+      background-color: var(--lt-blue-dark) !important;
+    }
+    .text-light-primary {
+      color: var(--lt-blue-dark) !important;
+    }
+    .text-light-secondary {
+      color: var(--lt-blue) !important;
+    }
+    .bg-light-secondary-container {
+      background-color: #DDF2FC !important;
+    }
+    .text-light-on-secondary-container {
+      color: var(--lt-blue-dark) !important;
+    }
+
+    .bg-light-surface,
+    .bg-light-surface-container-lowest {
+      background-color: #FFFFFF !important;
+    }
+    .bg-light-surface-container-low {
+      background-color: #F1F9FD !important;
+    }
+    .bg-light-surface-container {
+      background-color: #E5F3FA !important;
+    }
+    .bg-light-surface-container-high,
+    .bg-light-surface-container-highest {
+      background-color: #D9EDF7 !important;
+    }
+
+    .border-light-outline-variant {
+      border-color: var(--lt-border) !important;
+    }
+    .text-light-on-surface {
+      color: var(--lt-ink) !important;
+    }
+    .text-light-on-surface-variant {
+      color: #496575 !important;
+    }
+    .text-light-outline {
+      color: #6B8796 !important;
+    }
+
+    /* Golden-yellow accents echo the classic cartoon palette. */
+    h1 {
+      text-decoration-color: var(--lt-yellow);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+    #character-match-box {
+      background: linear-gradient(110deg, var(--lt-yellow-soft), #F1F9FD) !important;
+      border-color: #F0D77A !important;
+    }
+    #character-icon {
+      background: var(--lt-yellow) !important;
+      color: #5C4500 !important;
+    }
+    .preset-chip {
+      background: #FFF9E5 !important;
+      border-color: #F0D77A !important;
+    }
+    .preset-chip:hover {
+      background: #FFF0B8 !important;
+    }
+    #bmi-marker span {
+      border-color: #FFFFFF !important;
+      background: var(--lt-ink) !important;
+    }
+
+    input {
+      border-color: var(--lt-border) !important;
+    }
+    input:focus {
+      border-color: var(--lt-blue) !important;
+      --tw-ring-color: rgba(8, 125, 184, .18) !important;
+    }
+
+    #bmi-badge {
+      background-color: #16834A !important;
+      color: #FFFFFF !important;
+    }
+    #history-card {
+      background: #F1F9FD !important;
+    }
+  </style>
+
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Minimal Header -->
+
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+
+      <div class="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-sm">
+
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+
+          </div>
+
+          <div class="flex flex-col">
+
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">Looney Fit</span>
+
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Calculadora de IMC • Edição Clássica</span>
+
+          </div>
+
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface-variant">
+
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">verified</span>
+
+            <span data-design-text-token="label-md">Referência OMS</span>
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Main Centered 2-Column Hero Workspace -->
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-8 py-10 flex flex-col gap-gutter-xl">
+
+      <!-- Page Intro -->
+
+      <section class="flex flex-col gap-gutter-xs max-w-2xl">
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+
+          Calcule seu IMC com a turma Looney Tunes
+
+        </h1>
+
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+
+          Informe seu peso e altura para conferir seu índice de massa corporal, a faixa ideal e qual personagem combina com o seu ritmo.
+
+        </p>
+
+      </section>
+
+      <!-- Two-Column Grid -->
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Calculator Form & History -->
+
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+
+            <header class="flex flex-col gap-1">
+
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Suas medidas</h2>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Preencha os campos abaixo para calcular</p>
+
+            </header>
+
+            <form id="imc-form" class="flex flex-col gap-gutter-md" novalidate>
+
+              <!-- Weight Input -->
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Peso (kg)</span>
+
+                <div class="relative flex items-center">
+
+                  <span class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">monitor_weight</span>
+
+                  <input id="weight-input" type="number" step="0.1" min="10" max="350" inputmode="decimal" value="70" placeholder="Ex: 70,5" aria-describedby="weight-hint" class="w-full pl-11 pr-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+
+                </div>
+
+                <span id="weight-hint" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+
+                  Peso atual em quilogramas
+
+                </span>
+
+              </label>
+
+              <!-- Height Input -->
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Altura (cm)</span>
+
+                <div class="relative flex items-center">
+
+                  <span class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">height</span>
+
+                  <input id="height-input" type="number" step="0.1" min="50" max="250" inputmode="decimal" value="175" placeholder="Ex: 175" aria-describedby="height-hint" class="w-full pl-11 pr-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+
+                </div>
+
+                <span id="height-hint" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+
+                  Altura em centímetros (ex: 175) ou metros (1,75)
+
+                </span>
+
+              </label>
+
+              <!-- Inline Validation Message -->
+
+              <p id="form-error" role="alert" class="hidden font-body text-body-md text-light-error bg-light-error-container px-3.5 py-2.5 rounded-md">
+
+                Informe valores válidos de peso e altura para calcular.
+
+              </p>
+
+              <!-- Action Buttons -->
+
+              <footer class="flex items-center gap-gutter-sm pt-2">
+
+                <button id="calculate-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99]">
+
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calculate</span>
+
+                  <span data-design-text-token="label-lg">Calcular</span>
+
+                </button>
+
+                <button id="clear-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 active:scale-[0.99]">
+
+                  <span data-design-text-token="label-lg">Limpar</span>
+
+                </button>
+
+              </footer>
+
+            </form>
+
+            <!-- Quick Character Presets -->
+
+            <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-2.5">
+
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+
+                Simular com exemplos da turma:
+
+              </span>
+
+              <div class="flex flex-wrap items-center gap-2">
+
+                <button type="button" data-preset-weight="52" data-preset-height="172" class="preset-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+
+                  Piu-Piu (52 kg)
+
+                </button>
+
+                <button type="button" data-preset-weight="70" data-preset-height="175" class="preset-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+
+                  Pernalonga (70 kg)
+
+                </button>
+
+                <button type="button" data-preset-weight="84" data-preset-height="175" class="preset-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+
+                  Patolino (84 kg)
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- Recent History Card -->
+
+          <article id="history-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+
+            <header class="flex items-center justify-between gap-2">
+
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Histórico recente</h3>
+
+              <button id="clear-history-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Limpar histórico" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container hover:text-light-on-surface">
+
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete_sweep</span>
+
+              </button>
+
+            </header>
+
+            <ul id="history-list" class="flex flex-col gap-2">
+
+              <!-- Populated by JS -->
+
+            </ul>
+
+          </article>
+
+        </div>
+
+        <!-- Right Column: Faithful Illustration + Result Gauge & Character Match -->
+
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Faithful Looney Tunes Illustration Frame -->
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-3">
+
+            <div class="w-full rounded-md bg-light-surface-container-lowest flex items-center justify-center overflow-hidden">
+
+              <img
+                id="looney-characters-image"
+                src="assets/looney-tunes.png"
+                alt="Ilustração dos personagens Frajola, Piu-Piu, Pernalonga e Patolino"
+                class="w-full max-h-64 object-contain"
+                width="800"
+                height="680"
+                loading="lazy"
+                decoding="async"
+                onerror="this.hidden=true; document.getElementById('looney-image-fallback').hidden=false;"
+              >
+              <div
+                id="looney-image-fallback"
+                hidden
+                role="img"
+                aria-label="Ilustração dos personagens temporariamente indisponível"
+                class="w-full min-h-48 flex-col items-center justify-center gap-2 p-6 text-center text-light-on-surface-variant"
+              >
+                <span class="material-symbols-outlined text-4xl" aria-hidden="true">image_not_supported</span>
+                <p class="font-medium">Ilustração temporariamente indisponível</p>
+                <p class="text-sm">Verifique se a pasta assets está junto do arquivo da calculadora.</p>
+              </div>
+
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+
+                Turma Clássica • Frajola, Piu-Piu, Pernalonga e Patolino
+
+              </span>
+
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">
+
+                Equilíbrio &amp; Bem-estar
+
+              </span>
+
+            </div>
+
+          </article>
+
+          <!-- Result & Character Companion Card -->
+
+          <article id="result-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+
+            <!-- Top Result Row -->
+
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+
+              <div class="flex flex-col gap-1">
+
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+
+                  Seu Índice de Massa Corporal
+
+                </span>
+
+                <div class="flex items-baseline gap-3">
+
+                  <span id="bmi-value" class="font-headline text-display-lg text-light-on-surface tabular-nums">22,9</span>
+
+                  <span id="bmi-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-md">
+
+                    Peso ideal
+
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- Ideal Weight Range Pill -->
+
+              <div class="px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-0.5">
+
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+
+                  Faixa de peso ideal
+
+                </span>
+
+                <span id="ideal-range" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+
+                  56,7 kg – 76,3 kg
+
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- BMI Scale Gauge -->
+
+            <div class="flex flex-col gap-2">
+
+              <div class="relative h-3 w-full rounded-full overflow-hidden grid grid-cols-4 gap-0.5 bg-light-surface-container">
+
+                <div class="bg-info h-full" title="Abaixo do peso (&lt; 18,5)"></div>
+
+                <div class="bg-success h-full" title="Peso ideal (18,5 – 24,9)"></div>
+
+                <div class="bg-warning h-full" title="Sobrepeso (25,0 – 29,9)"></div>
+
+                <div class="bg-light-error h-full" title="Obesidade (≥ 30,0)"></div>
+
+              </div>
+
+              <div class="relative w-full h-3">
+
+                <div id="bmi-marker" class="absolute top-0 -translate-x-1/2 flex flex-col items-center transition-transform duration-surface-enter ease-surface-enter" style="left: 42%;">
+
+                  <span class="w-3 h-3 rounded-full bg-light-on-surface border-2 border-light-surface-container-lowest shadow-sm"></span>
+
+                </div>
+
+              </div>
+
+              <div class="grid grid-cols-4 text-center font-label text-label-md text-light-on-surface-variant">
+
+                <span>&lt; 18,5</span>
+
+                <span>18,5 – 24,9</span>
+
+                <span>25,0 – 29,9</span>
+
+                <span>≥ 30,0</span>
+
+              </div>
+
+            </div>
+
+            <!-- Character Match Companion Box -->
+
+            <div id="character-match-box" class="p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-md">
+
+              <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+
+                <span id="character-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+
+              </div>
+
+              <div class="flex flex-col gap-1">
+
+                <div class="flex items-center gap-2">
+
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">
+
+                    Personagem do seu ritmo
+
+                  </span>
+
+                </div>
+
+                <h3 id="character-name" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">
+
+                  Pernalonga — Equilíbrio Ágil
+
+                </h3>
+
+                <p id="character-tip" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+
+                  No ponto certo! Você está na faixa saudável da OMS, com energia equilibrada para manter sua rotina ativa.
+
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+
+    (function () {
+
+      const form = document.getElementById('imc-form');
+
+      const weightInput = document.getElementById('weight-input');
+
+      const heightInput = document.getElementById('height-input');
+
+      const clearBtn = document.getElementById('clear-btn');
+
+      const formError = document.getElementById('form-error');
+
+      const bmiValueEl = document.getElementById('bmi-value');
+
+      const bmiBadgeEl = document.getElementById('bmi-badge');
+
+      const idealRangeEl = document.getElementById('ideal-range');
+
+      const bmiMarkerEl = document.getElementById('bmi-marker');
+
+      const charIconEl = document.getElementById('character-icon');
+
+      const charNameEl = document.getElementById('character-name');
+
+      const charTipEl = document.getElementById('character-tip');
+
+      const historyListEl = document.getElementById('history-list');
+
+      const clearHistoryBtn = document.getElementById('clear-history-btn');
+
+      const presetChips = document.querySelectorAll('.preset-chip');
+
+      let historyItems = [];
+
+      try {
+
+        const saved = localStorage.getItem('looney_fit_history');
+
+        if (saved) historyItems = JSON.parse(saved);
+
+      } catch (e) {
+
+        historyItems = [];
+
+      }
+
+      function formatPt(num, decimals) {
+
+        return num.toFixed(decimals).replace('.', ',');
+
+      }
+
+      function getClassification(bmi) {
+
+        if (bmi < 18.5) {
+
+          return {
+
+            label: 'Abaixo do peso',
+
+            badgeClass: 'bg-info text-on-info',
+
+            charIcon: 'feather',
+
+            charName: 'Piu-Piu — Leveza & Agilidade',
+
+            charTip: 'Leve como um passarinho! Vale priorizar refeições nutritivas e treinos de força para ganhar massa magra.'
+
+          };
+
+        }
+
+        if (bmi < 25) {
+
+          return {
+
+            label: 'Peso ideal',
+
+            badgeClass: 'bg-success text-on-success',
+
+            charIcon: 'bolt',
+
+            charName: 'Pernalonga — Equilíbrio Ágil',
+
+            charTip: 'No ponto certo! Você está na faixa saudável da OMS, com energia equilibrada para manter sua rotina ativa.'
+
+          };
+
+        }
+
+        if (bmi < 30) {
+
+          return {
+
+            label: 'Sobrepeso',
+
+            badgeClass: 'bg-warning text-on-warning',
+
+            charIcon: 'directions_run',
+
+            charName: 'Patolino — Energia em Movimento',
+
+            charTip: 'Cheio de atitude! Pequenos ajustes na alimentação e caminhadas regulares ajudam a recuperar o equilíbrio.'
+
+          };
+
+        }
+
+        return {
+
+          label: 'Obesidade',
+
+          badgeClass: 'bg-light-error text-light-on-error',
+
+          charIcon: 'cyclone',
+
+          charName: 'Taz — Força de Furacão',
+
+          charTip: 'Muita potência! Canalize essa energia com acompanhamento profissional e metas graduais de movimento.'
+
+        };
+
+      }
+
+      function computeMarkerPercent(bmi) {
+
+        const clamped = Math.max(14, Math.min(36, bmi));
+
+        return ((clamped - 14) / (36 - 14)) * 100;
+
+      }
+
+      function renderHistory() {
+
+        historyListEl.innerHTML = '';
+
+        if (historyItems.length === 0) {
+
+          const emptyLi = document.createElement('li');
+
+          emptyLi.className = 'font-body text-body-md text-light-on-surface-variant py-1';
+
+          emptyLi.textContent = 'Nenhum cálculo registrado ainda.';
+
+          historyListEl.appendChild(emptyLi);
+
+          return;
+
+        }
+
+        historyItems.slice(0, 3).forEach(function (item) {
+
+          const li = document.createElement('li');
+
+          li.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant';
+
+          li.innerHTML =
+
+            '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' +
+
+            formatPt(item.weight, 1) + ' kg • ' + Math.round(item.heightCm) + ' cm' +
+
+            '</span>' +
+
+            '<span class="font-label text-label-md text-light-primary tabular-nums">IMC ' +
+
+            formatPt(item.bmi, 1) + ' (' + item.label + ')' +
+
+            '</span>';
+
+          historyListEl.appendChild(li);
+
+        });
+
+      }
+
+      function calculate(saveHistory) {
+
+        const rawWeight = parseFloat(String(weightInput.value).replace(',', '.'));
+
+        let rawHeight = parseFloat(String(heightInput.value).replace(',', '.'));
+
+        if (isNaN(rawWeight) || isNaN(rawHeight) || rawWeight <= 0 || rawHeight <= 0) {
+
+          formError.classList.remove('hidden');
+
+          return;
+
+        }
+
+        // Support meters (e.g., 1.75) or centimeters (175)
+
+        const heightM = rawHeight < 3 ? rawHeight : rawHeight / 100;
+
+        const heightCm = heightM * 100;
+
+        if (heightM < 0.5 || heightM > 2.5 || rawWeight < 10 || rawWeight > 350) {
+
+          formError.classList.remove('hidden');
+
+          return;
+
+        }
+
+        formError.classList.add('hidden');
+
+        const bmi = rawWeight / (heightM * heightM);
+
+        const minIdeal = 18.5 * heightM * heightM;
+
+        const maxIdeal = 24.9 * heightM * heightM;
+
+        const info = getClassification(bmi);
+
+        bmiValueEl.textContent = formatPt(bmi, 1);
+
+        bmiBadgeEl.textContent = info.label;
+
+        bmiBadgeEl.className = 'inline-flex items-center px-3 py-1 rounded-full font-label text-label-md ' + info.badgeClass;
+
+        idealRangeEl.textContent = formatPt(minIdeal, 1) + ' kg – ' + formatPt(maxIdeal, 1) + ' kg';
+
+        bmiMarkerEl.style.left = computeMarkerPercent(bmi).toFixed(1) + '%';
+
+        charIconEl.textContent = info.charIcon;
+
+        charNameEl.textContent = info.charName;
+
+        charTipEl.textContent = info.charTip;
+
+        if (saveHistory) {
+
+          historyItems.unshift({
+
+            weight: rawWeight,
+
+            heightCm: heightCm,
+
+            bmi: bmi,
+
+            label: info.label
+
+          });
+
+          historyItems = historyItems.slice(0, 3);
+
+          try {
+
+            localStorage.setItem('looney_fit_history', JSON.stringify(historyItems));
+
+          } catch (e) {}
+
+          renderHistory();
+
+        }
+
+      }
+
+      form.addEventListener('submit', function (e) {
+
+        e.preventDefault();
+
+        calculate(true);
+
+      });
+
+      clearBtn.addEventListener('click', function () {
+
+        weightInput.value = '';
+
+        heightInput.value = '';
+
+        formError.classList.add('hidden');
+
+        bmiValueEl.textContent = '--,-';
+
+        bmiBadgeEl.textContent = 'Aguardando dados';
+
+        bmiBadgeEl.className = 'inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md';
+
+        idealRangeEl.textContent = '-- kg – -- kg';
+
+        bmiMarkerEl.style.left = '0%';
+
+        charIconEl.textContent = 'sentiment_satisfied';
+
+        charNameEl.textContent = 'Pronto para começar!';
+
+        charTipEl.textContent = 'Preencha seu peso e altura ao lado e clique em Calcular para descobrir seu resultado.';
+
+        weightInput.focus();
+
+      });
+
+      clearHistoryBtn.addEventListener('click', function () {
+
+        historyItems = [];
+
+        try {
+
+          localStorage.removeItem('looney_fit_history');
+
+        } catch (e) {}
+
+        renderHistory();
+
+      });
+
+      presetChips.forEach(function (chip) {
+
+        chip.addEventListener('click', function () {
+
+          weightInput.value = chip.getAttribute('data-preset-weight');
+
+          heightInput.value = chip.getAttribute('data-preset-height');
+
+          calculate(true);
+
+        });
+
+      });
+
+      // Initialize with default values
+
+      calculate(false);
+
+      renderHistory();
+
+    })();
+
+  </script>
+
+</body></html>
